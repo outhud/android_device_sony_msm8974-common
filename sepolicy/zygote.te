@@ -1,2 +1,2 @@
-get_prop(zygote, bluetooth_prop);
+ifdef(`z3_policy', `', `get_prop(zygote, bluetooth_prop);')
 get_prop(zygote, exported_camera_prop);

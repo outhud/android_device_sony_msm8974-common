@@ -17,6 +17,9 @@ BOARD_VENDOR := sony
 PLATFORM_PATH := device/sony/msm8974-common
 
 TARGET_SPECIFIC_HEADER_PATH += $(PLATFORM_PATH)/include
+# TARGET_SPECIFIC_HEADER_PATH is no longer used by the build; point init_sony at the
+# platform header directly so it gets DEV_BLOCK_FOTA_NUM (FOTAKernel recovery) and keycheck.
+BOARD_SONY_INIT_INCLUDE := $(PLATFORM_PATH)/include
 
 # Architecture
 TARGET_ARCH := arm

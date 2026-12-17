@@ -13,3 +13,4 @@ allow timekeep_app sysfs_rtc:file r_file_perms;
 
 # Set the persist.vendor.timeadjust property
 set_prop(timekeep_app, vendor_timekeep_prop)
+allow timekeep_app app_api_service:service_manager find;

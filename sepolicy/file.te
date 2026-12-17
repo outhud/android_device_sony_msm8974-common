@@ -1,6 +1,6 @@
 # Macaddrsetup
 type addrsetup, domain;
-type addrsetup_exec, exec_type, file_type;
+type addrsetup_exec, exec_type, file_type, vendor_file_type;
 type sysfs_addrsetup, fs_type, sysfs_type;
 
 # procfs
@@ -8,12 +8,12 @@ type proc_last_kmsg, fs_type, proc_type;
 
 # Thermanager
 type thermanager, domain;
-type thermanager_exec, exec_type, file_type;
+type thermanager_exec, exec_type, file_type, vendor_file_type;
 
 # TimeKeep
 type timekeep, domain;
-type timekeep_exec, exec_type, file_type;
+type timekeep_exec, exec_type, file_type, vendor_file_type;
 
 # Legacy sysfs
-type sysfs_disk_stat, fs_type, sysfs_type;
+ifdef(`z3_policy', `', `type sysfs_disk_stat, fs_type, sysfs_type;')
 

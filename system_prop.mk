@@ -1,6 +1,5 @@
 # Audio
 PRODUCT_PROPERTY_OVERRIDES += \
-    persist.sys.disable_rescue=true \
     af.fast_track_multiplier=1 \
     audio_hal.period_size=192 \
     audio.deep_buffer.media=true \
@@ -9,22 +8,25 @@ PRODUCT_PROPERTY_OVERRIDES += \
     audio.offload.pcm.16bit.enable=true \
     audio.offload.pcm.24bit.enable=true \
     audio.offload.video=false \
-    av.streaming.offload.enable=enable \
-    media.aac_51_output_enabled=true \
     persist.speaker.prot.enable=false \
-    qcom.hw.aac.encoder=true \
     ro.config.media_vol_steps=25 \
     ro.config.vc_call_vol_steps=7
 
-# Bluetooth HandsFree profile
-PRODUCT_PROPERTY_OVERRIDES += \
-    bluetooth.hfp.client=1
+
+# Media keys read by the system media stack (vendor_init may not set unlabelled keys)
+PRODUCT_SYSTEM_PROPERTIES += \
+    av.streaming.offload.enable=enable \
+    media.aac_51_output_enabled=true \
+    qcom.hw.aac.encoder=true
 
 # Camera
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.qc.sdk.camera.facialproc=false \
     ro.qc.sdk.gestures.camera=false \
-    camera.disable_zsl_mode=1 \
+    camera.disable_zsl_mode=1
+
+# Read by the Camera2 app (system)
+PRODUCT_SYSTEM_PROPERTIES += \
     camera2.portability.force_api=1
 
 # CameraAV MM HAL1 hacks
@@ -33,9 +35,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     media.stagefright.less-secure=true \
     media.stagefright.record-yuv=true
 
-# Charger
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.charger.disable_init_blank=true \
+# Charger (read by the system charger; vendor_init may not set ro.charger.*)
+PRODUCT_SYSTEM_PROPERTIES += \
     ro.charger.enable_suspend=true
 
 # Dalvik
@@ -53,7 +54,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.hwc.mdpcomp.enable=true \
     debug.mdpcomp.logs=0 \
     debug.mdpcomp.4k2kSplit=true \
-    dev.pm.dyn_samplingrate=1 \
     debug.hwui.use_buffer_age=false \
     debug.sf.enable_gl_backpressure=0
 
@@ -62,8 +62,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.gps.qc_nlp_in_use=0 \
     ro.gps.agps_provider=1
 
-# HDMI
-PRODUCT_PROPERTY_OVERRIDES += \
+# HDMI (unlabelled keys: install from the system build.prop; vendor_init may not set them)
+PRODUCT_SYSTEM_PROPERTIES += \
     persist.demo.hdmirotationlock=false \
     ro.hdmi.enable=true
 
@@ -74,8 +74,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # MPDecision
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.qualcomm.perf.cores_online=2 \
     ro.vendor.extension_library=libqti-perfd-client.so
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.qualcomm.perf.cores_online=2
 
 # Misc
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -87,16 +88,19 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.egl=adreno
 
 # Storage & USB OTG
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sys.sdcardfs=true \
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.sys.sdcardfs=true
+
+# Read by the framework (system)
+PRODUCT_SYSTEM_PROPERTIES += \
     persist.sys.isUsbOtgEnabled=true
 
 # Time-service
-PRODUCT_PROPERTY_OVERRIDES += \
+PRODUCT_SYSTEM_PROPERTIES += \
     persist.timed.enable=true
 
 # Touchscreen
-PRODUCT_PROPERTY_OVERRIDES += \
+PRODUCT_SYSTEM_PROPERTIES += \
     ro.input.noresample=1
 
 # Disable eBPF on legacy 3.4 kernel
@@ -105,6 +109,13 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Use legacy GLES RenderEngine backend for Adreno 330 on Android 12L
 PRODUCT_PROPERTY_OVERRIDES += \
-    debug.renderengine.backend=gles \
+    debug.renderengine.backend=gles
+PRODUCT_SYSTEM_PROPERTIES += \
     service.sf.prime_shader_cache=0 \
     persist.sys.binary_xml=false
+
+# Load framework-owned settings from /system with the init property context.
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.sys.disable_rescue=true \
+    bluetooth.hfp.client=1 \
+    ro.charger.disable_init_blank=true

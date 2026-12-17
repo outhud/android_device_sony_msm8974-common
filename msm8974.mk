@@ -131,8 +131,7 @@ PRODUCT_PACKAGES += \
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.lineage \
-    lights.msm8974
+    android.hardware.light-service.sony
 
 # LiveDisplay
 PRODUCT_PACKAGES += \

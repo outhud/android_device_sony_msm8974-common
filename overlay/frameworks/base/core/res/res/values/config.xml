@@ -95,4 +95,13 @@
 
     <!-- Disable rounded corners on windows to improve graphics performance -->
     <bool name="config_supportsRoundedCornersOnWindows">false</bool>
+    <!-- GNSS: the HAL asks for XTRA data, but Android only downloads it from LONGTERM_PSDS_SERVER_*
+         (the gps.conf XTRA_SERVER_* keys are not read any more), so cold fixes took minutes. -->
+    <string-array translatable="false" name="config_gnssParameters">
+        <item>LONGTERM_PSDS_SERVER_1=https://xtrapath1.izatcloud.net/xtra3grc.bin</item>
+        <item>LONGTERM_PSDS_SERVER_2=https://xtrapath2.izatcloud.net/xtra3grc.bin</item>
+        <item>LONGTERM_PSDS_SERVER_3=https://xtrapath3.izatcloud.net/xtra3grc.bin</item>
+        <item>NTP_SERVER=time.android.com</item>
+    </string-array>
+
 </resources>
